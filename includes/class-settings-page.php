@@ -591,16 +591,16 @@ class Settings_Page {
 
 					<?php if ($is_managed): ?>
 						<?php if ($is_trial_expired): ?>
-							<!-- 🚀 NOVO: Aviso de trial expirado -->
+							<!-- Aviso de assinatura vencida -->
 							<div style="padding: 15px; background: #fef3c7; border: 1px solid #f59e0b; border-left-width: 4px; border-left-color: #f59e0b; border-radius: 8px; margin-bottom: 20px;">
-								<h4 style="margin: 0 0 5px 0; color: #92400e; font-size: 16px;">⏰ Trial Expirado</h4>
+								<h4 style="margin: 0 0 5px 0; color: #92400e; font-size: 16px;">⏰ Assinatura vencida</h4>
 								<p style="margin: 0; color: #92400e; font-size: 14px;">
-									Seu período de teste gratuito expirou. Você pode renovar sua conta ou voltar para configuração manual.
+									Sua assinatura venceu. Você pode renovar ou usar o modo manual com outra instância.
 								</p>
 								<div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
 									<a href="<?php echo esc_url(admin_url('admin.php?page=wpwevo-settings&tab=quick-signup')); ?>" 
 									   style="color: #1d4ed8; font-size: 12px; text-decoration: underline;">
-										💳 Ativar plano pago
+										💳 Renovar
 									</a>
 									<?php if ($has_previous_manual): ?>
 										<a href="<?php echo esc_url(wp_nonce_url(admin_url('admin.php?page=wpwevo-settings&restore_manual=1'), 'wpwevo_restore_manual')); ?>" 
@@ -620,7 +620,7 @@ class Settings_Page {
 							<div style="padding: 15px; background: #f0fdf4; border: 1px solid #bbf7d0; border-left-width: 4px; border-left-color: #4ade80; border-radius: 8px; margin-bottom: 20px;">
 								<h4 style="margin: 0 0 5px 0; color: #166534; font-size: 16px;">🚀 Modo de Configuração Automática Ativado</h4>
 								<p style="margin: 0; color: #15803d; font-size: 14px;">
-									O plugin foi configurado automaticamente através da aba "Teste Grátis". As configurações abaixo não podem ser editadas.
+									O plugin foi configurado automaticamente através da aba "Adquirir Instância". As configurações abaixo não podem ser editadas.
 								</p>
                                  <a href="<?php echo esc_url(wp_nonce_url(admin_url('admin.php?page=wpwevo-settings&force_manual_mode=1'), 'wpwevo_force_manual')); ?>" 
                                    onclick="return confirm('<?php _e('Tem certeza que deseja mudar para o modo manual? Isso pode desconectar sua instância atual se não for reconfigurado corretamente.', 'wp-whatsevolution'); ?>');"
@@ -1200,13 +1200,20 @@ Finalize agora:
 			<div id="wpwevo-error-container" style="display: none;">
 				<div style="background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%); border-radius: 12px; padding: 0; box-shadow: 0 4px 15px rgba(245, 101, 101, 0.2); overflow: hidden;">
 					<div style="background: rgba(255,255,255,0.95); margin: 2px; border-radius: 10px; padding: 30px;">
-						<div style="text-align: center;">
+						<div id="wpwevo-error-generic" style="text-align: center;">
 							<div style="font-size: 48px; margin-bottom: 15px;">😞</div>
 							<h3 style="margin: 0 0 15px 0; color: #2d3748;">Ops! Algo deu errado</h3>
 							<p id="wpwevo-error-message" style="margin: 0 0 20px 0; color: #4a5568;"></p>
 							<button id="wpwevo-retry-btn" style="background: #f56565; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 14px; cursor: pointer;">
 								🔄 Tentar novamente
 							</button>
+						</div>
+						<div id="wpwevo-error-missing" style="display: none; text-align: center;">
+							<div style="font-size: 48px; margin-bottom: 15px;">🔌</div>
+							<h3 style="margin: 0 0 15px 0; color: #2d3748;">A instância ligada ao plugin não existe mais</h3>
+							<p style="margin: 0 0 20px 0; color: #4a5568;">Se você tem outra instância Evolution, informe a URL, o nome e a chave dela no modo manual.</p>
+							<a href="<?php echo esc_url(wp_nonce_url(admin_url('admin.php?page=wpwevo-settings&tab=connection&force_manual_mode=1'), 'wpwevo_force_manual')); ?>" class="button button-primary button-hero">Usar o modo manual</a>
+							<p style="margin: 18px 0 0 0; color: #64748b; font-size: 13px;">Não tem uma? Se quiser, você pode <a href="<?php echo esc_url(get_option('wpwevo_dashboard_url') ?: 'https://www.whatsevolution.com.br/'); ?>" target="_blank" rel="noopener noreferrer">criar uma no nosso painel</a>.</p>
 						</div>
 					</div>
 				</div>

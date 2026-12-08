@@ -1,5 +1,10 @@
 # Changelog - WP WhatsEvolution
 
+## [1.7.1] - 2026-12-08
+
+- Quando a instância ligada ao plugin não existe mais, a tela leva direto ao modo manual
+- Textos antigos de teste grátis removidos da aba Conexão
+
 ## [1.7.0] - 2026-12-08
 
 - Renovação antes do vencimento: botão sempre disponível, em destaque nos últimos 7 dias. Os 30 dias são somados ao prazo atual

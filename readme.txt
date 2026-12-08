@@ -3,7 +3,7 @@ Contributors: relaxsolucoes
 Tags: whatsapp, woocommerce, evolution api, mensagens, carrinho abandonado, marketing
 Requires at least: 5.8
 Tested up to: 6.5
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -143,6 +143,10 @@ Sim, 100% gratuito e open source.
 6. Logs em tempo real
 
 == Changelog ==
+
+= 1.7.1 =
+* Quando a instância ligada ao plugin não existe mais, a tela leva direto ao modo manual
+* Textos antigos de teste grátis removidos da aba Conexão
 
 = 1.7.0 =
 * Renovação antes do vencimento: botão sempre disponível, em destaque nos últimos 7 dias. Os 30 dias são somados ao prazo atual

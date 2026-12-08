@@ -1,4 +1,4 @@
-# WP WhatsEvolution v1.7.0
+# WP WhatsEvolution v1.7.1
 
 🚀 **📲 Mais vendas, menos trabalho — automação total entre WooCommerce e WhatsApp + SMS**
 

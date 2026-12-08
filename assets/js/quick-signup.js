@@ -262,6 +262,10 @@ jQuery(document).ready(function($) {
         hideAllContainers();
         $errorContainer.show();
         $('#wpwevo-error-message').text(message);
+        // Instância excluída: tentar de novo não resolve, então mostramos a saída.
+        const isMissing = /inst[aâ]ncia n[aã]o encontrada/i.test(message || '');
+        $('#wpwevo-error-missing').toggle(isMissing);
+        $('#wpwevo-error-generic').toggle(!isMissing);
     }
 
     function hideAllContainers() {
