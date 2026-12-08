@@ -1,5 +1,10 @@
 # Changelog - WP WhatsEvolution
 
+## [1.6.2] - 2026-12-08
+
+- O aviso de assinatura vencida passou a dizer "Sua assinatura venceu"
+- O convite "Adquirir Instância" não aparece mais para quem tem assinatura ativa
+
 ## [1.6.1] - 2026-09-01
 
 ### 🔔 Notificação ao admin voltou a funcionar

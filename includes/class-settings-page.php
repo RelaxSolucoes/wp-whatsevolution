@@ -335,6 +335,12 @@ class Settings_Page {
 		<div class="wrap wpwevo-panel" style="max-width: none;">
 							<h1>⚙️ Whats Evolution - Configurações</h1>
 
+			<?php
+			// Quem tem assinatura ativa não precisa do convite para adquirir instância.
+			$has_active_subscription = get_option('wpwevo_connection_mode') === 'managed'
+				&& Quick_Signup::is_auto_configured()
+				&& Quick_Signup::is_trial_active();
+			if (!$has_active_subscription): ?>
 			<div class="wpwevo-cta-box">
 				<div class="wpwevo-cta-content">
 					<h3 class="wpwevo-cta-title">
@@ -350,6 +356,7 @@ class Settings_Page {
 				<span class="wpwevo-cta-emoji">💳</span> Adquirir Instância
 				</a>
 			</div>
+			<?php endif; ?>
 			
 			<h2 class="nav-tab-wrapper">
 				<?php foreach ($tabs as $tab => $label) : ?>
@@ -427,7 +434,7 @@ class Settings_Page {
 				</div>
 
 				<div class="wpwevo-modal-body" style="padding: 25px;">
-					<p style="font-size: 16px; color: #333; margin: 0 0 15px;">Seu período de testes terminou. Continue com acesso a todos os recursos por apenas:</p>
+					<p style="font-size: 16px; color: #333; margin: 0 0 15px;">Sua assinatura venceu. Continue com acesso a todos os recursos por apenas:</p>
 					<div class="wpwevo-price" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
 						<span style="font-size: 28px; font-weight: 700; color: #166534;">R$ 29,90</span>
 						<span style="font-size: 16px; color: #15803d;">/mês</span>

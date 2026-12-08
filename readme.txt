@@ -3,7 +3,7 @@ Contributors: relaxsolucoes
 Tags: whatsapp, woocommerce, evolution api, mensagens, carrinho abandonado, marketing
 Requires at least: 5.8
 Tested up to: 6.5
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -143,6 +143,10 @@ Sim, 100% gratuito e open source.
 6. Logs em tempo real
 
 == Changelog ==
+
+= 1.6.2 =
+* O aviso de assinatura vencida passou a dizer "Sua assinatura venceu"
+* O convite "Adquirir Instância" não aparece mais para quem tem assinatura ativa
 
 = 1.6.1 =
 * **🔔 NOTIFICAÇÃO AO ADMIN CORRIGIDA**: O sininho "Notificar Admin" voltou a funcionar. A notificação agora é independente do envio ao cliente — sai mesmo que o pedido não tenha telefone, que o número do cliente esteja errado ou que a mensagem ao cliente esteja desligada naquele status
