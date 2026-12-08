@@ -1,5 +1,10 @@
 # Changelog - WP WhatsEvolution
 
+## [1.7.0] - 2026-12-08
+
+- Renovação antes do vencimento: botão sempre disponível, em destaque nos últimos 7 dias. Os 30 dias são somados ao prazo atual
+- Link para renovar períodos maiores pelo painel
+
 ## [1.6.2] - 2026-12-08
 
 - O aviso de assinatura vencida passou a dizer "Sua assinatura venceu"

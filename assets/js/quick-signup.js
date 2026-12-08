@@ -956,9 +956,19 @@ jQuery(document).ready(function($) {
             }
             
             mainContainer.removeClass('status-expired').addClass('status-active');
-            renewalModal.hide();
             expiredNotice.hide();
-            upgradeButton.hide();
+
+            // Renovação sempre disponível; em destaque nos últimos 7 dias.
+            // Os 30 dias são somados ao vencimento atual.
+            const daysLeft = apiData.trial_days_left;
+            const isEnding = daysLeft <= 7;
+            $('#wpwevo-upgrade-intro').text(`Renove agora: os 30 dias são somados aos ${daysLeft} que você ainda tem.`);
+            upgradeButton
+                .text(isEnding ? '⚠️ Renovar agora para não parar' : '💳 Renovar +30 dias')
+                .css(isEnding
+                    ? { background: 'linear-gradient(135deg, #f56565 0%, #e53e3e 100%)', color: '#fff', border: 'none' }
+                    : { background: '#fff', color: '#2f855a', border: '1px solid #38a169' })
+                .show();
             
             // ✅ CORRIGIDO: NÃO mostrar QR Code automaticamente. Só mostrar via clique (requestNewQRCode)
             // if (needsReconnection && !isConnected) {
@@ -974,7 +984,7 @@ jQuery(document).ready(function($) {
             titleElement.text('Assinatura Expirada');
             
             // ✅ NOVO: Incluir status da instância mesmo quando expirado
-            let descriptionText = 'Faça upgrade para reativar sua conta.';
+            let descriptionText = 'Renove para reativar sua conta.';
             if (statusText) {
                 descriptionText += `<br><small style="color: #4a5568; font-size: 14px;">${statusText}</small>`;
             }
@@ -982,6 +992,7 @@ jQuery(document).ready(function($) {
             
             mainContainer.removeClass('status-active').addClass('status-expired');
             expiredNotice.show();
+            $('#wpwevo-upgrade-intro').text('Sua assinatura venceu. Continue com acesso a todos os recursos por apenas:');
             
             // ✅ CORREÇÃO CRÍTICA: NÃO mostrar QR Code de conexão quando expirado
             // Esconder qualquer QR Code de conexão que possa estar visível

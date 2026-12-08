@@ -434,23 +434,24 @@ class Settings_Page {
 				</div>
 
 				<div class="wpwevo-modal-body" style="padding: 25px;">
-					<p style="font-size: 16px; color: #333; margin: 0 0 15px;">Sua assinatura venceu. Continue com acesso a todos os recursos por apenas:</p>
+					<p id="wpwevo-upgrade-intro" style="font-size: 16px; color: #333; margin: 0 0 15px;">Sua assinatura venceu. Continue com acesso a todos os recursos por apenas:</p>
 					<div class="wpwevo-price" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
 						<span style="font-size: 28px; font-weight: 700; color: #166534;">R$ 29,90</span>
 						<span style="font-size: 16px; color: #15803d;">/mês</span>
 					</div>
 					<ul class="wpwevo-benefits" style="list-style: none; padding: 0; margin: 0 0 25px 0;">
 						<li style="margin-bottom: 10px; font-size: 15px; color: #333;"><span style="margin-right: 10px;">✅</span> Envios de mensagens ilimitados</li>
-						<li style="margin-bottom: 10px; font-size: 15px; color: #333;"><span style="margin-right: 10px;">✅</span> Renovação automática direto no plugin</li>
+						<li style="margin-bottom: 10px; font-size: 15px; color: #333;"><span style="margin-right: 10px;">✅</span> Renovação por PIX direto no plugin</li>
 						<li style="margin-bottom: 10px; font-size: 15px; color: #333;"><span style="margin-right: 10px;">✅</span> Atualizações automáticas do plugin</li>
 						<li style="margin-bottom: 10px; font-size: 15px; color: #333;"><span style="margin-right: 10px;">✅</span> Backup automático das suas configurações</li>
 					</ul>
+					<p style="font-size: 13px; color: #555; margin: 0 0 10px;">Quer um período maior, com desconto? <a href="<?php echo esc_url(get_option('wpwevo_dashboard_url') ?: 'https://www.whatsevolution.com.br/'); ?>" target="_blank" rel="noopener noreferrer">Renove pelo painel</a>.</p>
 					<div id="wpwevo-payment-feedback" style="display: none; margin: 15px 0; padding: 12px; border-radius: 6px; text-align: center;"></div>
 				</div>
 
 				<!-- NOVA SEÇÃO PARA EXIBIR O PIX -->
 				<div id="wpwevo-pix-payment-info" class="wpwevo-modal-body" style="padding: 25px; display: none;">
-					<h3 style="text-align: center; margin-top: 0; color: #166534;">Pague com PIX para ativar sua conta</h3>
+					<h3 style="text-align: center; margin-top: 0; color: #166534;">Pague com PIX para renovar</h3>
 					<p style="text-align: center; font-size: 14px; color: #333;">Abra o app do seu banco e escaneie o código abaixo:</p>
 					<div style="text-align: center; margin: 20px 0;">
 						<img id="wpwevo-pix-qr-code" src="" alt="PIX QR Code" style="max-width: 250px; height: auto; border: 1px solid #ddd; padding: 5px; border-radius: 8px;">
@@ -467,7 +468,7 @@ class Settings_Page {
 						Talvez depois
 					</button>
 					<button onclick="createPayment()" class="wpwevo-upgrade-btn" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); color: white; padding: 12px 25px; border: none; text-align: center; text-decoration: none; display: inline-block; font-size: 14px; margin: 4px 2px; cursor: pointer; border-radius: 8px; font-weight: 600;">
-						💳 Assinar Agora
+						💳 Pagar com PIX
 					</button>
 				</div>
 			</div>
@@ -1247,11 +1248,11 @@ Finalize agora:
 						</div>
 						<!-- BOTÃO DE UPGRADE DENTRO DO CARD -->
 						<button id="wpwevo-upgrade-btn-from-status" onclick="showUpgradeModal()" style="display: none; background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 600; margin-bottom: 15px;">
-							💳 Fazer Upgrade Agora
+							💳 Renovar agora
 						</button>
 
 						<div id="wpwevo-trial-expired-notice" style="display: none; background: #f8d7da; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-							<span style="color: #721c24;">⚠️ Trial expirado! Faça upgrade para continuar usando.</span>
+							<span style="color: #721c24;">⚠️ Assinatura vencida. Renove para continuar usando.</span>
 						</div>
 					</div>
 				</div>
